@@ -5,8 +5,10 @@ const dock = document.querySelector(".mobile-dock");
 const dockButton = dock.querySelector(".dock-menu");
 const mobileMenu = document.querySelector("#menu-celular");
 
-header.classList.add("enhanced");
-dock.hidden = false;
+if (typeof mobileMenu.showModal === "function") {
+  header.classList.add("enhanced");
+  dock.hidden = false;
+}
 
 dockButton.addEventListener("click", () => {
   mobileMenu.showModal();
@@ -37,7 +39,7 @@ mobileMenu.addEventListener("click", event => {
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) mobileMenu.close();
   }
 });
-mobile.addEventListener("change", () => {
+mobile.addEventListener?.("change", () => {
   if (!mobile.matches && mobileMenu.open) mobileMenu.close();
 });
 
@@ -94,7 +96,7 @@ function updateOpening() {
 }
 window.addEventListener("scroll", updateOpening, { passive: true });
 window.addEventListener("resize", updateOpening);
-reducedMotion.addEventListener("change", () => {
+reducedMotion.addEventListener?.("change", () => {
   if (reducedMotion.matches) {
     cancelAnimationFrame(frame);
     frame = null;
@@ -136,12 +138,24 @@ const jogos = [...clube.jogos].sort((a, b) => a.data.localeCompare(b.data));
 const upcoming = jogos.filter(gameIsUpcoming);
 const trainingRows = [...document.querySelectorAll(".schedule tbody tr")];
 const weekDate = new Intl.DateTimeFormat("pt-BR", { timeZone: fusoDoClube, day: "numeric", month: "short" });
+const clubClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: fusoDoClube,
+  calendar: "gregory",
+  numberingSystem: "latn",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23"
+});
 
 function updateWeekTraining() {
-  const now = new Date();
-  const localDay = new Intl.DateTimeFormat("sv-SE", { timeZone: fusoDoClube }).format(now);
-  const localTime = new Intl.DateTimeFormat("en-GB", { timeZone: fusoDoClube, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
-  const base = new Date(`${localDay}T12:00:00Z`);
+  const { year, month, day, hour, minute } = Object.fromEntries(
+    clubClock.formatToParts(new Date()).map(({ type, value }) => [type, value])
+  );
+  const localTime = `${hour}:${minute}`;
+  const base = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), 12));
   const next = trainingRows.map(row => {
     let days = (Number(row.dataset.dia) - base.getUTCDay() + 7) % 7;
     if (!days && localTime >= row.querySelector("time").dateTime) days = 7;
@@ -175,6 +189,7 @@ for (const photo of clube.fotosDeTreino || []) {
   photosByDate.get(date).push(photo);
 }
 const photoSessions = [...photosByDate].sort(([a], [b]) => b.localeCompare(a));
+const additionalSessions = document.createDocumentFragment();
 for (const [date, photos] of photoSessions) {
   const section = element("section", "", "week-photo-session");
   section.append(element("h3", date ? `Treino de ${gameDate(date)}` : "Na quadra com a RS"));
@@ -191,17 +206,16 @@ for (const [date, photos] of photoSessions) {
     grid.append(figure);
   }
   section.append(grid);
-  trainingPhotos.append(section);
+  additionalSessions.append(section);
 }
-trainingPhotos.hidden = !photoSessions.length;
+trainingPhotos.prepend(additionalSessions);
 
 const menuPhoto = photoSessions[0]?.[1][0] || clube.fotoDeAbertura;
 if (menuPhoto?.src) {
   const image = mobileMenu.querySelector(".mobile-menu-photo");
-  image.addEventListener("error", () => { image.hidden = true; }, { once: true });
-  image.src = menuPhoto.src;
-  image.alt = menuPhoto.alt;
-  image.hidden = false;
+  const replacement = new Image();
+  replacement.addEventListener("load", () => { image.src = menuPhoto.src; }, { once: true });
+  replacement.src = menuPhoto.src;
 }
 
 if (clube.avisoDaSemana?.texto) {

@@ -17,19 +17,19 @@
   <meta property="og:image:height" content="800">
   <meta property="og:image:alt" content="Jogadores da RS disputam a bola junto à rede durante o treino">
   <title>RS Escola de Vôlei — Miguel Pereira, RJ</title>
-  <link rel="icon" href="./assets/brasao.webp" type="image/webp">
+  <link rel="icon" href="./assets/brasao.png" type="image/png">
   <link rel="preload" href="./assets/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css">
-  <script src="./clube.js" defer></script>
-  <script src="./site.js" defer></script>
-  <script src="./experiencia.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script src="./clube.js?v=2" defer></script>
+  <script src="./site.js?v=2" defer></script>
+  <script src="./experiencia.js?v=2" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="header">
     <div class="shell header-inner">
       <a href="#inicio" class="brand" aria-label="RS Escola de Vôlei, início">
-        <img src="./assets/brasao.webp" alt="" width="41" height="50">
+        <img src="./assets/brasao.png" alt="" width="41" height="50">
         <span>RS <b>ESCOLA DE VÔLEI</b></span>
       </a>
       <nav id="menu-principal" aria-label="Navegação principal">
@@ -44,7 +44,7 @@
   </header>
 
   <div class="mobile-dock" role="navigation" aria-label="Atalhos no celular" hidden>
-    <a href="#inicio" class="dock-brand" aria-label="Voltar ao início"><img src="./assets/brasao.webp" alt="" width="24" height="29"></a>
+    <a href="#inicio" class="dock-brand" aria-label="Voltar ao início"><img src="./assets/brasao.png" alt="" width="24" height="29"></a>
     <a href="#horarios">Horários</a>
     <a class="dock-train" href="#aula-experimental">Quero treinar</a>
     <button class="dock-menu" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="menu-celular">Menu <span aria-hidden="true">≡</span></button>
@@ -52,10 +52,10 @@
 
   <dialog class="mobile-menu" id="menu-celular" aria-labelledby="menu-celular-titulo">
     <div class="mobile-menu-brand">
-      <img src="./assets/brasao.webp" width="72" height="88" alt="">
+      <img src="./assets/brasao.png" width="72" height="88" alt="">
       <h2 id="menu-celular-titulo">RS <em>Escola de Vôlei</em></h2>
       <form method="dialog"><button class="mobile-menu-close" aria-label="Fechar menu" autofocus>×</button></form>
-      <img class="mobile-menu-photo" alt="" width="450" height="260" loading="lazy" hidden>
+      <img class="mobile-menu-photo" src="./assets/rs-treino-rede.jpg" alt="" width="1150" height="767" fetchpriority="low">
     </div>
     <nav class="mobile-menu-links" aria-label="Menu do celular">
       <a href="#aula-experimental">Treinar <span class="arrow" aria-hidden="true">↗</span></a>
@@ -74,8 +74,8 @@
       <figure class="hero-visual hero-scene">
         <div class="hero-media">
           <picture>
-            <source media="(max-width: 720px)" srcset="./assets/rs-treino-capa-celular.webp" width="850" height="1275">
-            <img src="./assets/rs-treino-capa.webp" srcset="./assets/rs-treino-capa-1024.webp 1024w, ./assets/rs-treino-capa.webp 1599w" sizes="100vw" alt="Jogadores saltam para disputar a bola junto à rede durante um treino da RS" width="1599" height="1066" fetchpriority="high">
+            <source media="(max-width: 720px)" srcset="./assets/rs-treino-capa-celular.jpg" width="850" height="1275">
+            <img src="./assets/rs-treino-capa.jpg" srcset="./assets/rs-treino-capa-1024.jpg 1024w, ./assets/rs-treino-capa.jpg 1599w" sizes="100vw" alt="Jogadores saltam para disputar a bola junto à rede durante um treino da RS" width="1599" height="1066" fetchpriority="high">
           </picture>
         </div>
         <figcaption class="hero-credit">Treino da RS Escola de Vôlei · Miguel Pereira</figcaption>
@@ -123,7 +123,25 @@
           </div>
         </div>
         <p class="week-alert" id="semana-aviso" hidden></p>
-        <div class="week-photos" id="fotos-de-treino" role="group" aria-label="Fotos dos treinos da RS" hidden></div>
+        <div class="week-photos" id="fotos-de-treino" role="group" aria-label="Fotos dos treinos da RS">
+          <section class="week-photo-session">
+            <h3>Na quadra com a RS</h3>
+            <div class="session-photos">
+              <figure>
+                <img src="./assets/rs-treino-rede.jpg" alt="Jogador ergue as mãos junto à rede durante um exercício no treino" width="1150" height="767" fetchpriority="low">
+                <figcaption>Exercício de bloqueio na rede.</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/rs-treino-uniforme.jpg" alt="Atleta sorri na quadra com a camisa preta e o brasão da RS" width="750" height="500" fetchpriority="low">
+                <figcaption>A camisa da RS na quadra.</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/rs-treino-recepcao.jpg" alt="Dois jogadores flexionam os joelhos enquanto acompanham a jogada" width="750" height="500" fetchpriority="low">
+                <figcaption>Preparação para a recepção.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -190,7 +208,7 @@
             <a class="button gold" id="contato-direto" href="https://wa.me/5524981438820?text=Oi%21%20Quero%20combinar%20uma%20aula%20experimental%20na%20RS%20Escola%20de%20V%C3%B4lei." target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
           <figure class="training-photo" data-reveal>
-            <img src="./assets/rs-treino-orientacao.webp" alt="Durante o treino, um integrante da RS conversa com um jogador que segura a bola" width="850" height="1275" loading="lazy" decoding="async">
+            <img src="./assets/rs-treino-orientacao.jpg" alt="Durante o treino, um integrante da RS conversa com um jogador que segura a bola" width="850" height="1275" fetchpriority="low">
             <figcaption>Orientação durante o treino.</figcaption>
           </figure>
         </div>
@@ -207,7 +225,7 @@
           </div>
           <div class="identity-mark" data-reveal>
             <div class="identity-court" aria-hidden="true"><span></span></div>
-            <img class="identity-crest" src="./assets/brasao.webp" alt="Brasão dourado da RS Escola de Vôlei" width="431" height="525" loading="lazy">
+            <img class="identity-crest" src="./assets/brasao.png" alt="Brasão dourado da RS Escola de Vôlei" width="431" height="525" loading="lazy">
           </div>
         </div>
         <div class="history-chapters">
@@ -221,7 +239,7 @@
               <p>A gente treina no <strong>Miguel Pereira Atlético Clube</strong> às terças, sextas e sábados, nas turmas de Feminino / Iniciação e Masculino. Quem quer aprender, voltar a jogar ou evoluir pode conhecer a turma numa aula experimental.</p>
             </div>
             <figure class="history-photo">
-              <img src="./assets/rs-hoje-turma.webp" alt="Grupo da RS Escola de Vôlei reunido diante da rede na quadra" width="1400" height="933" loading="lazy" decoding="async">
+              <img src="./assets/rs-hoje-turma.jpg" alt="Grupo da RS Escola de Vôlei reunido diante da rede na quadra" width="1400" height="933" fetchpriority="low">
               <figcaption>A turma da RS reunida na quadra.</figcaption>
             </figure>
           </article>
@@ -326,7 +344,7 @@
           <article class="match" aria-label="Próxima partida" hidden>
             <div class="match-main">
               <div class="match-side">
-                <img class="match-crest" src="./assets/brasao.webp" alt="" loading="lazy" width="431" height="525">
+                <img class="match-crest" src="./assets/brasao.png" alt="" loading="lazy" width="431" height="525">
                 <h3>RS ESCOLA DE VÔLEI</h3>
               </div>
               <span class="match-versus" aria-label="contra">×</span>
@@ -385,7 +403,7 @@
       <div class="footer-signature">
         <h2>TE VEJO<br><em>NA QUADRA.</em></h2>
         <a href="#inicio" class="footer-crest" aria-label="RS Escola de Vôlei, início">
-          <img src="./assets/brasao.webp" alt="" width="431" height="525" loading="lazy">
+          <img src="./assets/brasao.png" alt="" width="431" height="525" loading="lazy">
         </a>
       </div>
       <div class="footer-links">

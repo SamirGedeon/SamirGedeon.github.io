@@ -2,12 +2,9 @@ const clube = {
   email: "",
   // Foto do RS: { src, alt, titulo, credito, fonte?, foco?, focoCelular? }
   fotoDeAbertura: null,
-  // Fotos dos treinos: [{ src, alt, data?, legenda? }], com data no formato AAAA-MM-DD.
-  fotosDeTreino: [
-    { src: "./assets/rs-treino-rede.webp", alt: "Jogador ergue as mãos junto à rede durante um exercício no treino", legenda: "Exercício de bloqueio na rede." },
-    { src: "./assets/rs-treino-uniforme.webp", alt: "Atleta sorri na quadra com a camisa preta e o brasão da RS", legenda: "A camisa da RS na quadra." },
-    { src: "./assets/rs-treino-recepcao.webp", alt: "Dois jogadores flexionam os joelhos enquanto acompanham a jogada", legenda: "Preparação para a recepção." }
-  ],
+  // Sessões adicionais à galeria do index.html: [{ src, alt, data?, legenda? }].
+  // Use data no formato AAAA-MM-DD.
+  fotosDeTreino: [],
   // Destaque da semana: { texto, link?, rotulo? }
   avisoDaSemana: null,
   // Jogo: { id, data, fim?, adversario, escudoAdversario?, local, mapa?, competicao, confirmado?, resultado?, placar?, sets?, fotos?, link? }

@@ -96,7 +96,7 @@ async function createPoster(game) {
   const display = '"Barlow Condensed", Impact, sans-serif';
   const body = '"Manrope", Arial, sans-serif';
   const [homeCrest, awayCrest] = await Promise.all([
-    crestImage("./assets/brasao.webp"), crestImage(game.escudoAdversario),
+    crestImage("./assets/brasao.png"), crestImage(game.escudoAdversario),
     document.fonts.load('900 155px "Barlow Condensed"'), document.fonts.load('800 34px "Manrope"')
   ]);
   const canvas = create("canvas");
