@@ -1,8 +1,8 @@
-const officialGames = [...clube.jogos].sort((a, b) => a.data.localeCompare(b.data));
+const games = officialGames();
 const query = new URLSearchParams(location.search);
 const requestedId = query.get("id");
-const nextGame = officialGames.find(gameIsUpcoming);
-const game = requestedId ? officialGames.find(game => gameId(game) === requestedId) : nextGame;
+const nextGame = games.find(gameIsUpcoming);
+const game = requestedId ? games.find(game => gameId(game) === requestedId) : nextGame;
 document.querySelector("#jogo-agenda").hidden = !nextGame;
 
 function create(tag, content) {
@@ -25,7 +25,7 @@ function download(blob, filename) {
 }
 
 function icalText(value) {
-  return value.replaceAll("\\", "\\\\").replace(/\r?\n/g, "\\n").replace(/[;,]/g, "\\$&");
+  return value.replaceAll("\\", "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[;,]/g, "\\$&");
 }
 
 function icalDate(value) {
@@ -51,13 +51,15 @@ function foldCalendarLine(line) {
 }
 
 function exportCalendar(game, title) {
+  const start = clubDate(game.data);
+  const end = clubDate(game.fim);
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RS Escola de Vôlei//Calendario//PT",
-    "BEGIN:VEVENT", `UID:${gameId(game)}@rsvoleyboll`,
-    `DTSTAMP:${icalDate(Date.now())}`, `DTSTART:${icalDate(game.data)}`,
+    "BEGIN:VEVENT", `UID:${icalText(gameId(game))}@rsvoleyboll`,
+    `DTSTAMP:${icalDate(Date.now())}`, `DTSTART:${icalDate(start)}`,
     `SUMMARY:${icalText(title)}`,
   ];
-  if (game.fim) lines.push(`DTEND:${icalDate(game.fim)}`);
+  if (end > start) lines.push(`DTEND:${icalDate(end)}`);
   if (game.local) lines.push(`LOCATION:${icalText(game.local)}`);
   if (game.competicao) lines.push(`DESCRIPTION:${icalText(game.competicao)}`);
   lines.push("END:VEVENT", "END:VCALENDAR");
@@ -65,6 +67,7 @@ function exportCalendar(game, title) {
 }
 
 async function crestImage(url) {
+  url = safeWebUrl(url);
   if (!url) return null;
   const image = new Image();
   image.crossOrigin = "anonymous";
@@ -168,24 +171,27 @@ function showSets(game, home) {
 function showPhotos(photos) {
   if (!photos?.length) return;
   const panel = document.querySelector("#jogo-fotos");
+  const grid = panel.querySelector(".game-photos");
   for (const photo of photos) {
+    const src = safeWebUrl(photo?.src);
+    if (!src) continue;
     const figure = create("figure");
     const image = create("img");
-    image.src = photo.src;
+    image.src = src;
     image.alt = photo.alt;
     image.loading = "lazy";
     figure.append(image);
     if (photo.legenda) figure.append(create("figcaption", photo.legenda));
-    panel.querySelector(".game-photos").append(figure);
+    grid.append(figure);
   }
-  panel.hidden = false;
+  panel.hidden = !grid.childElementCount;
 }
 
 function startCountdown(date) {
   if (!gameTime(date)) return;
   const panel = document.querySelector("#jogo-contagem");
   const values = ["dias", "horas", "minutos"].map(id => document.querySelector(`#jogo-${id}`));
-  const start = new Date(date).getTime();
+  const start = clubDate(date);
   let timer;
   function update() {
     const remaining = start - Date.now();
@@ -211,12 +217,13 @@ function enableActions(game, title) {
   const share = actions.querySelector("#jogo-compartilhar");
   const source = actions.querySelector("#jogo-fonte");
   const status = document.querySelector("#jogo-status");
-  if (game.link) {
-    source.href = game.link;
+  const sourceUrl = safeWebUrl(game.link);
+  if (sourceUrl) {
+    source.href = sourceUrl;
     source.hidden = false;
   }
   if (gameIsUpcoming(game) && (game.mapa || game.local)) {
-    directions.href = game.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(game.local)}`;
+    directions.href = safeWebUrl(game.mapa) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(game.local)}`;
     directions.hidden = false;
   }
   if (gameIsUpcoming(game) && gameTime(game.data)) {
@@ -273,12 +280,13 @@ if (game) {
   const away = document.querySelector("#jogo-escudo-fora");
   const fallback = document.querySelector("#jogo-sigla");
   fallback.textContent = initials(game.adversario);
-  if (game.escudoAdversario) {
+  const crestUrl = safeWebUrl(game.escudoAdversario);
+  if (crestUrl) {
     away.addEventListener("error", () => {
       away.hidden = true;
       fallback.hidden = false;
     });
-    away.src = game.escudoAdversario;
+    away.src = crestUrl;
     away.hidden = false;
     fallback.hidden = true;
   }

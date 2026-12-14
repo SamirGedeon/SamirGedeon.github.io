@@ -5,6 +5,19 @@ const dock = document.querySelector(".mobile-dock");
 const dockButton = dock.querySelector(".dock-menu");
 const mobileMenu = document.querySelector("#menu-celular");
 
+function useJpegFallback(image) {
+  const picture = image.parentElement;
+  if (picture?.localName !== "picture") return;
+  for (const source of picture.querySelectorAll('source[type="image/webp"]')) source.remove();
+}
+
+document.addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement) useJpegFallback(event.target);
+}, true);
+for (const image of document.querySelectorAll("picture img")) {
+  if (image.complete && image.currentSrc && !image.naturalWidth) useJpegFallback(image);
+}
+
 if (typeof mobileMenu.showModal === "function") {
   header.classList.add("enhanced");
   dock.hidden = false;
@@ -57,24 +70,26 @@ if ("IntersectionObserver" in window) {
 
 const hero = document.querySelector(".hero");
 const week = document.querySelector("#semana");
-if (clube.fotoDeAbertura?.src) {
+const heroPhotoUrl = safeWebUrl(clube.fotoDeAbertura?.src);
+if (heroPhotoUrl) {
   const photo = clube.fotoDeAbertura;
   const replacement = new Image();
-  replacement.src = photo.src;
+  replacement.src = heroPhotoUrl;
   replacement.decode().then(() => {
     const actionScene = hero.querySelector(".hero-scene");
     const image = actionScene.querySelector("img");
     for (const source of actionScene.querySelectorAll("picture source")) source.remove();
     image.removeAttribute("srcset");
     image.removeAttribute("sizes");
-    image.src = photo.src;
+    image.src = heroPhotoUrl;
     image.alt = photo.alt;
     if (photo.foco) image.style.setProperty("--hero-foco", photo.foco);
     if (photo.focoCelular) image.style.setProperty("--hero-foco-celular", photo.focoCelular);
     const caption = actionScene.querySelector("figcaption");
-    const credit = element(photo.fonte ? "a" : "span", photo.credito);
-    if (photo.fonte) {
-      credit.href = photo.fonte;
+    const creditUrl = safeWebUrl(photo.fonte);
+    const credit = element(creditUrl ? "a" : "span", photo.credito);
+    if (creditUrl) {
+      credit.href = creditUrl;
       credit.target = "_blank";
       credit.rel = "noopener noreferrer";
     }
@@ -120,9 +135,10 @@ function printRecords(container, entries) {
     if (score) detail.append(element("strong", score, "score"));
     if (description) detail.append(element("span", description));
     row.append(element("span", date), element("strong", name), detail);
-    if (game || link) {
+    const href = game ? gamePage(game) : safeWebUrl(link);
+    if (href) {
       const source = element("a", game ? "Ver partida ↗" : "Ver registro ↗", "text-link");
-      source.href = game ? gamePage(game) : link;
+      source.href = href;
       if (!game) {
         source.target = "_blank";
         source.rel = "noopener noreferrer";
@@ -134,7 +150,7 @@ function printRecords(container, entries) {
   }
 }
 
-const jogos = [...clube.jogos].sort((a, b) => a.data.localeCompare(b.data));
+const jogos = officialGames();
 const upcoming = jogos.filter(gameIsUpcoming);
 const trainingRows = [...document.querySelectorAll(".schedule tbody tr")];
 const weekDate = new Intl.DateTimeFormat("pt-BR", { timeZone: fusoDoClube, day: "numeric", month: "short" });
@@ -165,7 +181,7 @@ function updateWeekTraining() {
   const { cells } = next.row;
   document.querySelector("#semana-treino").textContent = cells[0].textContent;
   const date = document.querySelector("#semana-data");
-  date.textContent = weekDate.format(base);
+  date.textContent = next.days === 0 ? `Hoje · ${weekDate.format(base)}` : weekDate.format(base);
   date.dateTime = base.toISOString().slice(0, 10);
   date.hidden = false;
   const hours = document.querySelector("#semana-horarios");
@@ -184,9 +200,11 @@ window.addEventListener("pageshow", updateWeekTraining);
 const trainingPhotos = document.querySelector("#fotos-de-treino");
 const photosByDate = new Map();
 for (const photo of clube.fotosDeTreino || []) {
-  const date = photo.data || "";
+  const src = safeWebUrl(photo?.src);
+  if (!src) continue;
+  const date = gameDate(photo.data) ? photo.data : "";
   if (!photosByDate.has(date)) photosByDate.set(date, []);
-  photosByDate.get(date).push(photo);
+  photosByDate.get(date).push({ ...photo, src });
 }
 const photoSessions = [...photosByDate].sort(([a], [b]) => b.localeCompare(a));
 const additionalSessions = document.createDocumentFragment();
@@ -210,12 +228,12 @@ for (const [date, photos] of photoSessions) {
 }
 trainingPhotos.prepend(additionalSessions);
 
-const menuPhoto = photoSessions[0]?.[1][0] || clube.fotoDeAbertura;
-if (menuPhoto?.src) {
+const menuPhotoUrl = photoSessions[0]?.[1][0]?.src || heroPhotoUrl;
+if (menuPhotoUrl) {
   const image = mobileMenu.querySelector(".mobile-menu-photo");
   const replacement = new Image();
-  replacement.addEventListener("load", () => { image.src = menuPhoto.src; }, { once: true });
-  replacement.src = menuPhoto.src;
+  replacement.addEventListener("load", () => { image.src = menuPhotoUrl; }, { once: true });
+  replacement.src = menuPhotoUrl;
 }
 
 if (clube.avisoDaSemana?.texto) {
@@ -223,9 +241,10 @@ if (clube.avisoDaSemana?.texto) {
   const notice = document.querySelector("#semana-aviso");
   notice.hidden = false;
   notice.textContent = texto;
-  if (link && rotulo) {
+  const href = safeWebUrl(link);
+  if (href && rotulo) {
     const action = element("a", rotulo);
-    action.href = link;
+    action.href = href;
     notice.append(" ", action);
   }
 }
@@ -239,8 +258,7 @@ if (upcoming.length) {
   weekGame.href = gamePage(next);
   weekGame.hidden = false;
   document.querySelector("#semana-jogo").textContent = `RS × ${next.adversario}`;
-  const date = next.data.includes("T") ? next.data : `${next.data}T12:00:00-03:00`;
-  document.querySelector("#semana-jogo-horario").textContent = [weekDate.format(new Date(date)), gameTime(next.data), next.local].join(" · ");
+  document.querySelector("#semana-jogo-horario").textContent = [weekDate.format(clubDate(next.data)), gameTime(next.data), next.local].join(" · ");
   document.querySelector("#adversario").textContent = next.adversario;
   document.querySelector("#data-jogo").textContent = gameDate(next.data);
   document.querySelector("#horario-jogo").textContent = gameTime(next.data);
@@ -249,13 +267,14 @@ if (upcoming.length) {
     document.querySelector("#competicao-jogo").textContent = next.competicao;
     document.querySelector("#competicao-item").hidden = false;
   }
-  if (next.escudoAdversario) {
+  const crestUrl = safeWebUrl(next.escudoAdversario);
+  if (crestUrl) {
     const crest = document.querySelector("#escudo-adversario");
     crest.addEventListener("error", () => {
       crest.hidden = true;
       document.querySelector("#escudo-reserva").hidden = false;
     }, { once: true });
-    crest.src = next.escudoAdversario;
+    crest.src = crestUrl;
     crest.hidden = false;
     document.querySelector("#escudo-reserva").hidden = true;
   }
@@ -318,7 +337,7 @@ if (upcoming.length || hasRecords) {
 }
 
 const emailContact = document.querySelector("#email-clube");
-if (clube.email) {
+if (typeof clube.email === "string" && /^[^\s@?#&]+@[^\s@?#&]+\.[^\s@?#&]+$/.test(clube.email)) {
   const emailLink = emailContact.querySelector("a");
   emailLink.href = `mailto:${clube.email}`;
   emailLink.textContent = clube.email;

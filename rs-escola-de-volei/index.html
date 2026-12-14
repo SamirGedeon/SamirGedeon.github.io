@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; form-action 'self' https://wa.me https://api.whatsapp.com https://www.whatsapp.com https://web.whatsapp.com">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A RS Escola de Vôlei treina no Miguel Pereira Atlético Clube. Confira os horários e combine uma aula experimental.">
   <meta name="theme-color" content="#121210">
@@ -19,10 +21,10 @@
   <title>RS Escola de Vôlei — Miguel Pereira, RJ</title>
   <link rel="icon" href="./assets/brasao.png" type="image/png">
   <link rel="preload" href="./assets/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=2">
-  <script src="./clube.js?v=2" defer></script>
-  <script src="./site.js?v=2" defer></script>
-  <script src="./experiencia.js?v=2" defer></script>
+  <link rel="stylesheet" href="./site.css?v=3">
+  <script src="./clube.js?v=3" defer></script>
+  <script src="./site.js?v=3" defer></script>
+  <script src="./experiencia.js?v=3" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -35,6 +37,7 @@
       <nav id="menu-principal" aria-label="Navegação principal">
         <a href="#horarios">Horários</a>
         <a href="#clube">O RS</a>
+        <a href="#fotos-de-treino">Fotos</a>
         <a href="#posicoes">Quadra</a>
         <a id="menu-jogos" href="#jogos" hidden>Jogos</a>
         <a href="#contato">Contato</a>
@@ -65,6 +68,7 @@
     </nav>
     <div class="mobile-menu-extra">
       <a href="#clube">Sobre a RS</a>
+      <a href="#fotos-de-treino">Fotos dos treinos</a>
       <a id="menu-celular-jogos" href="#jogos" hidden>Jogos</a>
     </div>
   </dialog>
@@ -74,7 +78,9 @@
       <figure class="hero-visual hero-scene">
         <div class="hero-media">
           <picture>
+            <source media="(max-width: 720px)" type="image/webp" srcset="./assets/rs-treino-capa-celular.webp" width="850" height="1275">
             <source media="(max-width: 720px)" srcset="./assets/rs-treino-capa-celular.jpg" width="850" height="1275">
+            <source type="image/webp" srcset="./assets/rs-treino-capa-1024.webp 1024w, ./assets/rs-treino-capa.webp 1599w" sizes="100vw">
             <img src="./assets/rs-treino-capa.jpg" srcset="./assets/rs-treino-capa-1024.jpg 1024w, ./assets/rs-treino-capa.jpg 1599w" sizes="100vw" alt="Jogadores saltam para disputar a bola junto à rede durante um treino da RS" width="1599" height="1066" fetchpriority="high">
           </picture>
         </div>
@@ -132,11 +138,17 @@
                 <figcaption>Exercício de bloqueio na rede.</figcaption>
               </figure>
               <figure>
-                <img src="./assets/rs-treino-uniforme.jpg" alt="Atleta sorri na quadra com a camisa preta e o brasão da RS" width="750" height="500" fetchpriority="low">
+                <picture>
+                  <source type="image/webp" srcset="./assets/rs-treino-uniforme.webp">
+                  <img src="./assets/rs-treino-uniforme.jpg" alt="Atleta sorri na quadra com a camisa preta e o brasão da RS" width="750" height="500" fetchpriority="low">
+                </picture>
                 <figcaption>A camisa da RS na quadra.</figcaption>
               </figure>
               <figure>
-                <img src="./assets/rs-treino-recepcao.jpg" alt="Dois jogadores flexionam os joelhos enquanto acompanham a jogada" width="750" height="500" fetchpriority="low">
+                <picture>
+                  <source type="image/webp" srcset="./assets/rs-treino-recepcao.webp">
+                  <img src="./assets/rs-treino-recepcao.jpg" alt="Dois jogadores flexionam os joelhos enquanto acompanham a jogada" width="750" height="500" fetchpriority="low">
+                </picture>
                 <figcaption>Preparação para a recepção.</figcaption>
               </figure>
             </div>
@@ -208,7 +220,10 @@
             <a class="button gold" id="contato-direto" href="https://wa.me/5524981438820?text=Oi%21%20Quero%20combinar%20uma%20aula%20experimental%20na%20RS%20Escola%20de%20V%C3%B4lei." target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
           <figure class="training-photo" data-reveal>
-            <img src="./assets/rs-treino-orientacao.jpg" alt="Durante o treino, um integrante da RS conversa com um jogador que segura a bola" width="850" height="1275" fetchpriority="low">
+            <picture>
+              <source type="image/webp" srcset="./assets/rs-treino-orientacao.webp">
+              <img src="./assets/rs-treino-orientacao.jpg" alt="Durante o treino, um integrante da RS conversa com um jogador que segura a bola" width="850" height="1275" fetchpriority="low">
+            </picture>
             <figcaption>Orientação durante o treino.</figcaption>
           </figure>
         </div>
@@ -239,7 +254,10 @@
               <p>A gente treina no <strong>Miguel Pereira Atlético Clube</strong> às terças, sextas e sábados, nas turmas de Feminino / Iniciação e Masculino. Quem quer aprender, voltar a jogar ou evoluir pode conhecer a turma numa aula experimental.</p>
             </div>
             <figure class="history-photo">
-              <img src="./assets/rs-hoje-turma.jpg" alt="Grupo da RS Escola de Vôlei reunido diante da rede na quadra" width="1400" height="933" fetchpriority="low">
+              <picture>
+                <source type="image/webp" srcset="./assets/rs-hoje-turma.webp">
+                <img src="./assets/rs-hoje-turma.jpg" alt="Grupo da RS Escola de Vôlei reunido diante da rede na quadra" width="1400" height="933" fetchpriority="low">
+              </picture>
               <figcaption>A turma da RS reunida na quadra.</figcaption>
             </figure>
           </article>

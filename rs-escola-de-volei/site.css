@@ -461,11 +461,13 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .week-alert { padding: 12px 0 0; color: var(--week-muted); font-size: 13px; }
 .week-alert a { text-decoration: underline; text-underline-offset: 2px; }
 .week-photos { display: grid; gap: 28px; margin-top: clamp(26px, 4vw, 52px); }
+#fotos-de-treino { scroll-margin-top: 20px; }
 .week-photo-session h3 { font: 900 clamp(25px, 4vw, 52px)/1 var(--display); margin-bottom: 11px; }
 .session-photos { display: grid; gap: 8px; }
 .session-photos:has(figure:nth-child(2)) { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
 .session-photos:has(figure:nth-child(3)) figure:first-child { grid-row: span 2; }
 .session-photos figure { display: flex; min-width: 0; min-height: 0; flex-direction: column; }
+.session-photos picture { display: flex; flex: 1; min-height: 0; }
 .session-photos img { width: 100%; height: auto; flex: 1; aspect-ratio: 16/9; object-fit: cover; object-position: 50% 42%; background: #d7cbb7; filter: brightness(1.08); }
 .session-photos figure:not(:first-child) img { aspect-ratio: 2/1; }
 .session-photos figcaption { padding: 6px 0; color: var(--week-muted); font-size: 12px; }
